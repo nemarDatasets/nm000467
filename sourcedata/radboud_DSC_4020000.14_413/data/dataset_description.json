@@ -1,0 +1,29 @@
+{
+  "Name": "Validation of Volume Conduction Models with Stereotactic EEG Data",
+  "Authors": [
+    "Maria Carla Piastra",
+    "Robert Oostenveld",
+    "Simon Homölle",
+    "Biao Han",
+    "Qi Chen",
+    "Thom Oostendorp"
+  ],
+  "BIDSVersion": "1.8.0",
+  "DatasetType": "raw",
+  "DatasetDOI": "doi:10.34973/j0jh-9j28",
+  "License": "CC-BY-SA-4.0",
+  "Funding": [
+    "STW (grant no. P40-12)",
+    "EU project ChildBrain (Marie Curie innovative training network, grant no. 641652)"
+  ],
+  "EthicsApprovals": [
+    "The data collection was approved by the Ethics Committee of the School of Psychology, South China Normal University (SCNU-PSY-2020-1-050)"
+  ],
+  "HowToAcknowledge": "Please cite this dataset and the corresponding paper that is submitted to Frontiers in Human Neuroscience",
+  "GeneratedBy": [{
+    "Name": "FieldTrip",
+    "Version": "2023xxxx",
+    "Description": "data2bids converter",
+    "URI": "https://www.fieldtriptoolbox.org"
+  }]
+}

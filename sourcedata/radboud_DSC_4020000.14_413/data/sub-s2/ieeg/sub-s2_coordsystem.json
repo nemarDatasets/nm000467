@@ -1,0 +1,5 @@
+{
+	"iEEGCoordinateSystem": "Other",
+	"iEEGCoordinateUnits": "mm",
+  "iEEGCoordinateSystemDescription": "Manually coregistered with the T1 and CT"
+}

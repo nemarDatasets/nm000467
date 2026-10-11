@@ -1,0 +1,23 @@
+{
+  "TaskName": "csep",
+  "TaskDescription": "Participants received cortical stimulation evoked potentials (CSEP) stimulation on selected bipolar electrode pairs",
+  "PowerLineFrequency": 50,
+  "SoftwareFilters": "n/a",
+  "iEEGReference": "unknown reference",
+  "ECGChannelCount": 1,
+  "ECOGChannelCount": 0,
+  "EEGChannelCount": 0,
+  "EMGChannelCount": 0,
+  "EOGChannelCount": 0,
+  "MiscChannelCount": 0,
+  "RecordingDuration": 1175.0,
+  "SEEGChannelCount": 181,
+  "SamplingFrequency": 1000,
+  "TriggerChannelCount": 1,
+  "RecordingType": "continuous",
+  "ElectricalStimulation": true,
+  "ElectricalStimulationParameters": "Cortical stimulation on bipolar electrode pairs (stimulated pair = labelstart/labelstop in events.tsv, one pair per ~42 s block); current, pulse shape and frequency are not stated in the release (see the article).",
+  "Manufacturer": "n/a",
+  "HardwareFilters": "n/a",
+  "InstitutionName": "South China Normal University (data collection per EthicsApprovals in the release)"
+}

@@ -1,0 +1,19 @@
+2.0.0 2023-08-16
+  - added CHANGES (this file)
+  - added README
+  - added dataset_description.json
+  - renamed subjects to s1, s2, and s3
+  - renamed all datafiles correspondingly
+  - renamed the suffix _mri to _T1w
+  - CT is not yet part of BIDS, but see https://bids.neuroimaging.io/bep024
+  - added a .bidsignore file for the CT data
+  - added participants.tsv
+  - added task to the ieeg file name
+  - added required fields to the ieeg.json file
+  - added size to the electrodes.tsv
+  - reordered columns in channels.tsv
+  - updated channel type in channels.tsv
+
+1.0.0 2023-08-10
+  - downloaded the initial version from the data sharing collection on the donders repository
+  - this version uses subj0, subj3, subj4 and is not yet BIDS compliant

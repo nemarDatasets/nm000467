@@ -1,0 +1,6 @@
+{
+  "iEEGCoordinateSystem": "Other",
+  "iEEGCoordinateUnits": "mm",
+  "iEEGCoordinateSystemDescription": "Manually coregistered with the T1 and CT. Native (subject) space: contact positions were manually coregistered with the subject's T1w MRI and CT by the authors. The T1w and CT volumes of the release are not distributed here (not defaced); the coordinates are kept as released.",
+  "iEEGCoordinateProcessingDescription": "Manual coregistration with T1 and CT (release coordsystem.json)"
+}

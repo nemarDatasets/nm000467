@@ -1,0 +1,20 @@
+{
+  "onset": {
+    "Description": "Start of a stimulation block (s from recording start), as released"
+  },
+  "duration": {
+    "Description": "Block duration (s), as released"
+  },
+  "trial_type": {
+    "Description": "Event category",
+    "Levels": {
+      "stimulation_block": "Block of cortical stimulation on one bipolar electrode pair"
+    }
+  },
+  "labelstart": {
+    "Description": "First contact of the stimulated bipolar pair (electrode name)"
+  },
+  "labelstop": {
+    "Description": "Second contact of the stimulated bipolar pair (electrode name)"
+  }
+}

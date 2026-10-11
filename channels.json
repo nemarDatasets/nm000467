@@ -1,0 +1,8 @@
+{
+  "software_filters": {
+    "Description": "Software filters applied before export (release channels.tsv column; n/a = none stated)"
+  },
+  "notch": {
+    "Description": "Notch filter frequency (release column; n/a)"
+  }
+}
