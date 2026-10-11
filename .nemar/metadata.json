@@ -1,0 +1,113 @@
+{
+  "version": "2.0",
+  "pipeline_stage": "validated",
+  "authors": {
+    "Maria Carla Piastra": {
+      "orcid": "0000-0001-8339-0355"
+    },
+    "Robert Oostenveld": {
+      "orcid": "0000-0002-1974-1293"
+    },
+    "Simon Homölle": {},
+    "Biao Han": {},
+    "Qi Chen": {},
+    "Thom Oostendorp": {}
+  },
+  "related_identifiers": [
+    {
+      "identifier": "10.34973/j0jh-9j28",
+      "identifier_type": "DOI",
+      "relation_type": "IsDerivedFrom"
+    },
+    {
+      "identifier": "10.3389/fnhum.2024.1279183",
+      "identifier_type": "DOI",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://github.com/nemarDatasets/nm000467",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://nemar.org/dataset/nm000467",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    }
+  ],
+  "funding_references": [
+    {
+      "funder_name": "STW",
+      "award_number": "P40-12"
+    },
+    {
+      "funder_name": "EU project ChildBrain (Marie Curie innovative training network)",
+      "award_number": "641652"
+    }
+  ],
+  "title": "s500-intl-3: How to assess the accuracy of volume conduction models? A validation study with stereotactic EEG data (Piastra et al., 2024)",
+  "license": "CC0-1.0",
+  "dataset_type": "raw",
+  "resource_type_general": "Dataset",
+  "modalities": [
+    "ieeg"
+  ],
+  "resource_type_specific": "iEEG Dataset",
+  "sizes": [
+    "6.32 GB (90 files)"
+  ],
+  "formats": [
+    ".14_413/data/CHANGES",
+    ".14_413/data/README",
+    ".14_413/scripts_matlab/functions/npy-matlab-master/LICENSE",
+    ".cnd",
+    ".docx",
+    ".eeg",
+    ".eps",
+    ".gitignore",
+    ".ipynb",
+    ".json",
+    ".m",
+    ".mat",
+    ".md",
+    ".msh",
+    ".npy",
+    ".pdf",
+    ".py",
+    ".tsv",
+    ".txt",
+    ".vhdr",
+    ".vmrk",
+    ".yml"
+  ],
+  "description": "Stereotactic EEG (sEEG) recordings from three epilepsy patients undergoing electrical cortical stimulation mapping. Volume-conducted stimulation artefacts recorded on non-stimulated contacts were used to validate finite element method head models by comparing measured and simulated potentials. The dataset includes bipolar stimulation blocks, electrode coordinates, and ECG and trigger channels.",
+  "methods_description": "Bipolar electrical stimulation was applied to selected sEEG electrode pairs, one pair per block of about 42 s, while recording from implanted contacts at 1000 or 2000 Hz in BrainVision format. Electrode coordinates were manually coregistered with each patient's T1w MRI and CT. Measured potentials were compared with FEM-simulated potentials at different levels of model refinement.",
+  "keywords": [
+    {
+      "term": "stereotactic EEG"
+    },
+    {
+      "term": "cortical stimulation"
+    },
+    {
+      "term": "volume conduction"
+    },
+    {
+      "term": "finite element method"
+    },
+    {
+      "term": "head model"
+    },
+    {
+      "term": "Epilepsy",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
+    },
+    {
+      "term": "Electroencephalography",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004569"
+    }
+  ],
+  "source_hash": "063a6cb7160ab8ca271146a45da590047b8908889eea79c789c255b8a7947cc5"
+}
