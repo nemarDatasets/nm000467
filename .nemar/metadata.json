@@ -1,9 +1,9 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "Piastra-2024-assess-10.3389/fnhum.2024.1279183",
-  "description": "Stereotactic EEG (sEEG) recordings from three epilepsy patients undergoing electrical cortical stimulation mapping. Volume-conducted stimulation artefacts recorded on non-stimulated contacts provide an empirical benchmark for validating finite element method head models. The dataset includes bipolar stimulation blocks, electrode coordinates co-registered to each patient's MRI and CT, and supports assessing the accuracy of volume conduction models.",
-  "methods_description": "sEEG was recorded in BrainVision format at 1000 or 2000 Hz during bipolar electrical stimulation of selected electrode pairs, one pair per block of about 42 s. Electrode coordinates were manually co-registered with each patient's T1w MRI and CT. Recordings also include an ECG channel and a DC trigger channel.",
+  "title": "Stereotactic EEG during cortical stimulation mapping, 3 epilepsy patients (Piastra-2024-assess-10.3389/fnhum.2024.1279183)",
+  "description": "Stereotactic EEG (sEEG) recordings from three epilepsy patients undergoing electrical cortical stimulation mapping. Volume-conducted stimulation artefacts recorded on non-stimulated contacts provide an empirical benchmark for validating finite element method (FEM) head volume conduction models. The dataset includes bipolar stimulation blocks, electrode coordinates, and event timing for each stimulated contact pair.",
+  "methods_description": "sEEG was recorded in three epilepsy patients (1000-2000 Hz sampling) during bipolar cortical stimulation of selected electrode pairs, one pair per block of about 42 s. Electrode coordinates were manually coregistered with each patient's T1w MRI and CT. ECG and DC trigger channels were recorded alongside the sEEG. The data are stored in BrainVision format.",
   "license": "CC0-1.0",
   "dataset_type": "raw",
   "authors": {
@@ -23,9 +23,6 @@
       "term": "stereotactic EEG"
     },
     {
-      "term": "sEEG"
-    },
-    {
       "term": "cortical stimulation"
     },
     {
@@ -41,6 +38,11 @@
       "term": "Epilepsy",
       "subject_scheme": "MeSH",
       "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
+    },
+    {
+      "term": "Electroencephalography",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004569"
     }
   ],
   "related_identifiers": [
@@ -107,5 +109,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "42b580cbbe07d3384c2b097b11af5bf9a639a33a2855fd8a503b0078ab7f2c7f"
+  "source_hash": "9597762a4e7000767448d5d57ee70710503f9d5665e94414194e2dcda02c348f"
 }
