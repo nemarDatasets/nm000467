@@ -2,6 +2,7 @@
   "Name": "Stereotactic EEG during cortical stimulation mapping, 3 epilepsy patients (Piastra-2024-assess-10.3389/fnhum.2024.1279183)",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
+  "Version": "1.0.1",
   "License": "CC0-1.0",
   "Authors": [
     "Maria Carla Piastra",
