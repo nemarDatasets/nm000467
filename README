@@ -28,8 +28,10 @@ measured and simulated potentials is, throughout all patients and models, maxima
 - sub-s1: 147 channels ({'SEEG': 145, 'ECG': 1, 'TRIG': 1}), 1000 Hz, 17.2 min, 20 stimulation blocks, 146 contacts with coordinates
 - sub-s2: 125 channels ({'SEEG': 123, 'ECG': 1, 'TRIG': 1}), 2000 Hz, 29.6 min, 38 stimulation blocks, 110 contacts with coordinates
 - sub-s3: 183 channels ({'SEEG': 181, 'ECG': 1, 'TRIG': 1}), 1000 Hz, 19.6 min, 26 stimulation blocks, 175 contacts with coordinates
-- Data: the release's BrainVision IEEE float32 files, byte-identical. The BrainVision headers carry no unit and the release
-  `channels.tsv` says `unknown`, so `units` = n/a (the article reports the potentials in microvolts). `-ref` channel names
+- Data: the release's BrainVision IEEE float32 files, byte-identical. The BrainVision headers carry no unit (BrainVision default: µV) and
+  the release `channels.tsv` says `unknown`. `units` = µV for SEEG and ECG (since 1.0.1): the authors' release scripts read these
+  values through FieldTrip unscaled (`scripts_matlab/analysis/seeg_processing.m`) and report the measured-simulated error in µV
+  (`compare_m_s.m`), as does the article. The DC trigger channel stays n/a. `-ref` channel names
   are as released (`iEEGReference`: unknown reference). The last two channels of each recording are an ECG and a DC trigger channel.
 - Electrode coordinates: `space-Other`, mm, native subject space, manually coregistered with the patient's T1w MRI and CT
   by the authors (release coordsystem.json). The names in electrodes.tsv are the channel names
@@ -53,5 +55,5 @@ Subject labels s1-s3 are the release labels (renamed by the authors from subj0/3
 ## Changes relative to the release BIDS folder
 `DataFile`/`MarkerFile` lines of the .vhdr/.vmrk corrected (they still pointed at the pre-rename `subjN_ieeg.*` names);
 `SEEGChannelCount`/`ECGChannelCount`/`TriggerChannelCount` in ieeg.json taken from channels.tsv (the release had 0/146 misc);
-`EpochLength` dropped (it held the recording duration); `units` unknown -> n/a; `trial_type` column and events.json added;
+`EpochLength` dropped (it held the recording duration); `units` unknown -> µV (SEEG, ECG) or n/a (trigger); `trial_type` column and events.json added;
 `space-Other` entity added to electrodes/coordsystem file names; anat withheld.
