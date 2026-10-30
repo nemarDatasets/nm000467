@@ -79,6 +79,11 @@ for sd in sorted(glob.glob(os.path.join(DATA, "sub-*"))):
     # electrodes + coordsystem as released (space Other, mm, manually coregistered with the subject's T1/CT, which are not distributed)
     el = list(csv.DictReader(open(os.path.join(sd, "ieeg", f"{sub}_electrodes.tsv")), delimiter="\t"))
     ecols = list(el[0].keys())
+    # jfb1030 (Oct 2026, external review by J. Gadonneix): electrode names take the channel name (release: `C1` vs channel `C1-ref`)
+    seeg_names = {r["name"] for r in rows if r["type"] == "SEEG"}
+    for r in el:
+        if r["name"] not in seeg_names and r["name"] + "-ref" in seeg_names:
+            r["name"] = r["name"] + "-ref"
     wtsv(os.path.join(od, f"{sub}_space-Other_electrodes.tsv"), ecols, [[r[c] for c in ecols] for r in el])
     cs = json.load(open(os.path.join(sd, "ieeg", f"{sub}_coordsystem.json")))
     cs["iEEGCoordinateSystemDescription"] = (cs.get("iEEGCoordinateSystemDescription", "") +
