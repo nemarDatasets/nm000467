@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Stereotactic EEG during cortical stimulation mapping, 3 epilepsy patients (Piastra-2024-assess-10.3389/fnhum.2024.1279183)",
-  "description": "Stereotactic EEG (sEEG) recordings from three epilepsy patients undergoing electrical cortical stimulation mapping. Volume-conducted stimulation artefacts recorded on non-stimulated contacts provide an empirical benchmark for validating finite element method (FEM) head volume conduction models. The dataset includes bipolar stimulation blocks, electrode coordinates, and event timing for each stimulated contact pair.",
-  "methods_description": "sEEG was recorded in three epilepsy patients (1000-2000 Hz sampling) during bipolar cortical stimulation of selected electrode pairs, one pair per block of about 42 s. Electrode coordinates were manually coregistered with each patient's T1w MRI and CT. ECG and DC trigger channels were recorded alongside the sEEG. The data are stored in BrainVision format.",
+  "description": "Stereotactic EEG (sEEG) recordings from three epilepsy patients undergoing electrical cortical stimulation mapping. Volume-conducted stimulation artefacts on non-stimulated contacts provide an empirical basis for validating finite element method (FEM) head volume conduction models. The dataset accompanies a study comparing simulated and measured potentials at several levels of model refinement.",
+  "methods_description": "sEEG was recorded with BrainVision systems at 1000 or 2000 Hz during bipolar stimulation of selected electrode pairs, one pair per block of about 42 s. ECG and a DC trigger channel were recorded alongside. Electrode coordinates were manually coregistered with each patient's T1w MRI and CT.",
   "license": "CC0-1.0",
   "dataset_type": "raw",
   "authors": {
@@ -23,7 +23,7 @@
       "term": "stereotactic EEG"
     },
     {
-      "term": "cortical stimulation"
+      "term": "electric stimulation mapping"
     },
     {
       "term": "volume conduction"
@@ -38,11 +38,6 @@
       "term": "Epilepsy",
       "subject_scheme": "MeSH",
       "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
-    },
-    {
-      "term": "Electroencephalography",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D004569"
     }
   ],
   "related_identifiers": [
@@ -109,5 +104,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "9597762a4e7000767448d5d57ee70710503f9d5665e94414194e2dcda02c348f"
+  "source_hash": "7a5511e0c6cafe49ee0a6c9cdb4dbc6d1582b62b8619771d9b7660a928763f5f"
 }
