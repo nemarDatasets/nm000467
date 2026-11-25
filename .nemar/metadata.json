@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Stereotactic EEG during cortical stimulation mapping, 3 epilepsy patients",
-  "description": "Stereotactic EEG (sEEG) recordings from three epilepsy patients undergoing electrical cortical stimulation mapping. Volume-conducted stimulation artefacts on non-stimulated contacts provide an empirical basis for validating finite element method (FEM) head volume conduction models. The dataset accompanies a study comparing simulated and measured potentials at several levels of model refinement.",
-  "methods_description": "sEEG was recorded with BrainVision systems at 1000 or 2000 Hz during bipolar stimulation of selected electrode pairs, one pair per block of about 42 s. ECG and a DC trigger channel were recorded alongside. Electrode coordinates were manually coregistered with each patient's T1w MRI and CT.",
+  "description": "Stereotactic EEG (sEEG) recordings from three epilepsy patients undergoing electrical cortical stimulation mapping. Bipolar stimulation was delivered on selected electrode pairs in blocks of about 42 s, and the volume-conducted stimulation artifacts on non-stimulated contacts were recorded. These artifacts were used to validate finite element method (FEM) head volume conduction models by comparing measured and simulated potentials.",
+  "methods_description": "sEEG was recorded with BrainVision amplifiers at 1000 or 2000 Hz, together with an ECG channel and a DC trigger channel. Bipolar electrical stimulation was applied to one electrode pair per block of about 42 s. Electrode positions were manually coregistered with each patient's T1w MRI and CT.",
   "license": "CC0-1.0",
   "dataset_type": "raw",
   "authors": {
@@ -23,7 +23,7 @@
       "term": "stereotactic EEG"
     },
     {
-      "term": "electric stimulation mapping"
+      "term": "cortical stimulation mapping"
     },
     {
       "term": "volume conduction"
@@ -38,6 +38,11 @@
       "term": "Epilepsy",
       "subject_scheme": "MeSH",
       "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
+    },
+    {
+      "term": "Electroencephalography",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004569"
     }
   ],
   "related_identifiers": [
@@ -68,7 +73,7 @@
       "award_number": "P40-12"
     },
     {
-      "funder_name": "EU project ChildBrain (Marie Curie innovative training network)",
+      "funder_name": "European Union (ChildBrain, Marie Curie innovative training network)",
       "award_number": "641652"
     }
   ],
@@ -104,5 +109,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "7a5511e0c6cafe49ee0a6c9cdb4dbc6d1582b62b8619771d9b7660a928763f5f"
+  "source_hash": "133bccc294f994f60fce2191dc9b1c7719bb0f81bd4d42190f4c4e6cf3ca22c4"
 }
