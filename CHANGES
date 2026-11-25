@@ -1,3 +1,7 @@
+1.0.2 2026-11-25
+  - Replaced citation-slug dataset_description.json Name with concise human-readable title 'Stereotactic EEG during cortical stimulation mapping, 3 epilepsy patients'; kept DatasetDOI, SourceDatasets, and ReferencesAndLinks unchanged.
+  - Synchronized .nemar/metadata.json title and bumped dataset Version/CHANGES for BIDS validation.
+
 1.0.1 2026-10-21
   - channels.tsv: units µV for SEEG and ECG (were n/a). Source: no unit in the BrainVision headers (format default µV); the authors' seeg_processing.m reads the values unscaled and compare_m_s.m reports errors in µV. Data unchanged.
   - dataset_description.json: Version 1.0.1.

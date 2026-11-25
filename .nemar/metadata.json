@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "Stereotactic EEG during cortical stimulation mapping, 3 epilepsy patients (Piastra-2024-assess-10.3389/fnhum.2024.1279183)",
+  "title": "Stereotactic EEG during cortical stimulation mapping, 3 epilepsy patients",
   "description": "Stereotactic EEG (sEEG) recordings from three epilepsy patients undergoing electrical cortical stimulation mapping. Volume-conducted stimulation artefacts on non-stimulated contacts provide an empirical basis for validating finite element method (FEM) head volume conduction models. The dataset accompanies a study comparing simulated and measured potentials at several levels of model refinement.",
   "methods_description": "sEEG was recorded with BrainVision systems at 1000 or 2000 Hz during bipolar stimulation of selected electrode pairs, one pair per block of about 42 s. ECG and a DC trigger channel were recorded alongside. Electrode coordinates were manually coregistered with each patient's T1w MRI and CT.",
   "license": "CC0-1.0",
