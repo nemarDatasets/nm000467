@@ -12,6 +12,11 @@ potentials at different levels of refinement with the measured potentials in thr
 measured and simulated potentials is, throughout all patients and models, maximally 40 microvolts (i.e., 10% relative error) in
 80% of the stimulation-recording combination pairs."
 
+
+## Citation and contact
+
+Maria Carla Piastra, Robert Oostenveld, Simon Homölle, Biao Han, Qi Chen, Thom Oostendorp. "Stereotactic EEG during cortical stimulation mapping, 3 epilepsy patients (Piastra et al., 2024)". https://data.ru.nl/collections/di/dcmn/DSC_4020000.14_413. This deposit is a signal-identical BIDS conversion of that release.
+
 ## Source
 - Donders Repository (Radboud University) collection DSC_4020000.14_413, version 1, doi:10.34973/j0jh-9j28,
   licence CC0 1.0 (the collection page links creativecommons.org/publicdomain/zero/1.0; the LICENSE.txt in the release is
@@ -57,3 +62,12 @@ Subject labels s1-s3 are the release labels (renamed by the authors from subj0/3
 `SEEGChannelCount`/`ECGChannelCount`/`TriggerChannelCount` in ieeg.json taken from channels.tsv (the release had 0/146 misc);
 `EpochLength` dropped (it held the recording duration); `units` unknown -> µV (SEEG, ECG) or n/a (trigger); `trial_type` column and events.json added;
 `space-Other` entity added to electrodes/coordsystem file names; anat withheld.
+
+## Licence and ethics status (2026-12-02)
+
+- Licence recorded for this deposit: CC0-1.0. Where the source record states no licence, reuse only under the source record's terms until the authors confirm a licence (not yet confirmed for this deposit).
+- Ethics approvals recorded in dataset_description.json: The data collection was approved by the Ethics Committee of the School of Psychology, South China Normal University (SCNU-PSY-2020-1-050).
+
+## At a glance
+
+- 3 participant(s); task(s): csep (conversion is signal-identical; details in Conversion below).
