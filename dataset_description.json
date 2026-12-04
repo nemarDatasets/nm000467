@@ -1,8 +1,8 @@
 {
-  "Name": "Stereotactic EEG during cortical stimulation mapping, 3 epilepsy patients (Piastra et al., 2024)",
+  "Name": "How to assess the accuracy of volume conduction models? A validation study with stereotactic EEG data",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
-  "Version": "1.0.3",
+  "Version": "1.0.4",
   "License": "CC0-1.0",
   "Authors": [
     "Maria Carla Piastra",

@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "Stereotactic EEG during cortical stimulation mapping, 3 epilepsy patients",
+  "title": "How to assess the accuracy of volume conduction models? A validation study with stereotactic EEG data",
   "description": "Stereotactic EEG (sEEG) recordings from three epilepsy patients undergoing electrical cortical stimulation mapping. Bipolar stimulation was delivered on selected electrode pairs in blocks of about 42 s, and the volume-conducted stimulation artifacts on non-stimulated contacts were recorded. These artifacts were used to validate finite element method (FEM) head volume conduction models by comparing measured and simulated potentials.",
   "methods_description": "sEEG was recorded with BrainVision amplifiers at 1000 or 2000 Hz, together with an ECG channel and a DC trigger channel. Bipolar electrical stimulation was applied to one electrode pair per block of about 42 s. Electrode positions were manually coregistered with each patient's T1w MRI and CT.",
   "license": "CC0-1.0",
