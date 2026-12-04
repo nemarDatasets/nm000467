@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "How to assess the accuracy of volume conduction models? A validation study with stereotactic EEG data",
-  "description": "Stereotactic EEG (sEEG) recordings from three epilepsy patients undergoing electrical cortical stimulation mapping. Bipolar stimulation was delivered on selected electrode pairs in blocks of about 42 s, and the volume-conducted stimulation artifacts on non-stimulated contacts were recorded. These artifacts were used to validate finite element method (FEM) head volume conduction models by comparing measured and simulated potentials.",
-  "methods_description": "Bipolar stimulation was delivered on selected electrode pairs, one pair per block of about 42 s, while sEEG was recorded at 1000 or 2000 Hz together with ECG and a trigger channel. Electrode coordinates were manually coregistered with each patient's T1w MRI and CT. Stimulation blocks are annotated in events.tsv.",
+  "description": "Stereotactic EEG (sEEG) recordings from three epilepsy patients undergoing electrical cortical stimulation mapping. The volume-conducted stimulation artefacts recorded on non-stimulated contacts were used to empirically validate finite element method (FEM) head volume conduction models. Simulated and measured potentials differed by at most 40 microvolts (about 10% relative error) in 80% of stimulation-recording pairs. The dataset includes BIDS-formatted iEEG data, electrode coordinates, and stimulation event information.",
+  "methods_description": "sEEG was recorded in three epilepsy patients during bipolar cortical stimulation (cortical stimulation evoked potentials task), with one electrode pair stimulated per block of about 42 s. Sampling rates were 1000 or 2000 Hz, with ECG and DC trigger channels recorded alongside. Electrode positions were manually coregistered with each patient's T1w MRI and CT.",
   "license": "CC0-1.0",
   "dataset_type": "raw",
   "authors": {
@@ -23,7 +23,10 @@
       "term": "stereotactic EEG"
     },
     {
-      "term": "cortical stimulation mapping"
+      "term": "intracranial EEG"
+    },
+    {
+      "term": "cortical stimulation"
     },
     {
       "term": "volume conduction"
@@ -35,14 +38,7 @@
       "term": "head model"
     },
     {
-      "term": "Epilepsy",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
-    },
-    {
-      "term": "Electroencephalography",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D004569"
+      "term": "Epilepsy"
     }
   ],
   "related_identifiers": [
@@ -73,7 +69,7 @@
       "award_number": "P40-12"
     },
     {
-      "funder_name": "European Union Marie Curie innovative training network ChildBrain",
+      "funder_name": "EU project ChildBrain (Marie Curie innovative training network)",
       "award_number": "641652"
     }
   ],
@@ -90,9 +86,7 @@
     ".14_413/data/README",
     ".14_413/scripts_matlab/functions/npy-matlab-master/LICENSE",
     ".cnd",
-    ".docx",
     ".eeg",
-    ".eps",
     ".gitignore",
     ".ipynb",
     ".json",
@@ -101,7 +95,6 @@
     ".md",
     ".msh",
     ".npy",
-    ".pdf",
     ".py",
     ".tsv",
     ".txt",
@@ -109,5 +102,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "a5e0e126b3e093eec6516379f2522ed445058c04e497cb8a70ecf20c1509db4d"
+  "source_hash": "27ffee7025f7dc953e786b3de13eed840b798cec152c17b3d64839af65b2b7a6"
 }
