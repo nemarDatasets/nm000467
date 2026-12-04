@@ -3,7 +3,7 @@
   "pipeline_stage": "validated",
   "title": "How to assess the accuracy of volume conduction models? A validation study with stereotactic EEG data",
   "description": "Stereotactic EEG (sEEG) recordings from three epilepsy patients undergoing electrical cortical stimulation mapping. Bipolar stimulation was delivered on selected electrode pairs in blocks of about 42 s, and the volume-conducted stimulation artifacts on non-stimulated contacts were recorded. These artifacts were used to validate finite element method (FEM) head volume conduction models by comparing measured and simulated potentials.",
-  "methods_description": "sEEG was recorded with BrainVision amplifiers at 1000 or 2000 Hz, together with an ECG channel and a DC trigger channel. Bipolar electrical stimulation was applied to one electrode pair per block of about 42 s. Electrode positions were manually coregistered with each patient's T1w MRI and CT.",
+  "methods_description": "Bipolar stimulation was delivered on selected electrode pairs, one pair per block of about 42 s, while sEEG was recorded at 1000 or 2000 Hz together with ECG and a trigger channel. Electrode coordinates were manually coregistered with each patient's T1w MRI and CT. Stimulation blocks are annotated in events.tsv.",
   "license": "CC0-1.0",
   "dataset_type": "raw",
   "authors": {
@@ -73,7 +73,7 @@
       "award_number": "P40-12"
     },
     {
-      "funder_name": "European Union (ChildBrain, Marie Curie innovative training network)",
+      "funder_name": "European Union Marie Curie innovative training network ChildBrain",
       "award_number": "641652"
     }
   ],
@@ -109,5 +109,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "133bccc294f994f60fce2191dc9b1c7719bb0f81bd4d42190f4c4e6cf3ca22c4"
+  "source_hash": "a5e0e126b3e093eec6516379f2522ed445058c04e497cb8a70ecf20c1509db4d"
 }
