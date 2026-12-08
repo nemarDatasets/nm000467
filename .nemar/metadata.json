@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "How to assess the accuracy of volume conduction models? A validation study with stereotactic EEG data",
-  "description": "Stereotactic EEG (sEEG) recordings from three epilepsy patients undergoing electrical cortical stimulation mapping. The volume-conducted stimulation artefacts recorded on non-stimulated contacts were used to empirically validate finite element method (FEM) head volume conduction models. Simulated and measured potentials differed by at most 40 microvolts (about 10% relative error) in 80% of stimulation-recording pairs. The dataset includes BIDS-formatted iEEG data, electrode coordinates, and stimulation event information.",
-  "methods_description": "sEEG was recorded in three epilepsy patients during bipolar cortical stimulation (cortical stimulation evoked potentials task), with one electrode pair stimulated per block of about 42 s. Sampling rates were 1000 or 2000 Hz, with ECG and DC trigger channels recorded alongside. Electrode positions were manually coregistered with each patient's T1w MRI and CT.",
+  "description": "Stereotactic EEG (sEEG) recordings from three epilepsy patients undergoing electrical cortical stimulation mapping. The volume-conducted stimulation artefacts recorded on non-stimulated contacts provide an empirical basis for validating finite element method (FEM) head volume conduction models. Simulated and measured potentials were compared, with a mismatch of at most 40 microvolts (about 10% relative error) in 80% of stimulation-recording pairs.",
+  "methods_description": "sEEG was recorded in three epilepsy patients (1000-2000 Hz, BrainVision format) during bipolar cortical stimulation on selected electrode pairs, one pair per block of about 42 s. ECG and a DC trigger channel were recorded alongside. Electrode coordinates were manually coregistered with each patient's T1w MRI and CT.",
   "license": "CC0-1.0",
   "dataset_type": "raw",
   "authors": {
@@ -38,7 +38,9 @@
       "term": "head model"
     },
     {
-      "term": "Epilepsy"
+      "term": "Epilepsy",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
     }
   ],
   "related_identifiers": [
