@@ -6,6 +6,36 @@
   "methods_description": "sEEG was recorded in three epilepsy patients (1000-2000 Hz, BrainVision format) during bipolar cortical stimulation on selected electrode pairs, one pair per block of about 42 s. ECG and a DC trigger channel were recorded alongside. Electrode coordinates were manually coregistered with each patient's T1w MRI and CT.",
   "license": "CC0-1.0",
   "dataset_type": "raw",
+  "resource_type_general": "Dataset",
+  "resource_type_specific": "iEEG Dataset",
+  "modalities": [
+    "ieeg"
+  ],
+  "sizes": [
+    "6.3 GB (90 files)"
+  ],
+  "formats": [
+    ".14_413/data/CHANGES",
+    ".14_413/data/README",
+    ".14_413/scripts_matlab/functions/npy-matlab-master/LICENSE",
+    ".cnd",
+    ".eeg",
+    ".gitignore",
+    ".ipynb",
+    ".json",
+    ".m",
+    ".mat",
+    ".md",
+    ".msh",
+    ".npy",
+    ".py",
+    ".tsv",
+    ".txt",
+    ".vhdr",
+    ".vmrk",
+    ".yml"
+  ],
+  "source_hash": "27ffee7025f7dc953e786b3de13eed840b798cec152c17b3d64839af65b2b7a6",
   "authors": {
     "Maria Carla Piastra": {
       "orcid": "0000-0001-8339-0355"
@@ -74,35 +104,5 @@
       "funder_name": "EU project ChildBrain (Marie Curie innovative training network)",
       "award_number": "641652"
     }
-  ],
-  "resource_type_general": "Dataset",
-  "resource_type_specific": "iEEG Dataset",
-  "modalities": [
-    "ieeg"
-  ],
-  "sizes": [
-    "6.32 GB (90 files)"
-  ],
-  "formats": [
-    ".14_413/data/CHANGES",
-    ".14_413/data/README",
-    ".14_413/scripts_matlab/functions/npy-matlab-master/LICENSE",
-    ".cnd",
-    ".eeg",
-    ".gitignore",
-    ".ipynb",
-    ".json",
-    ".m",
-    ".mat",
-    ".md",
-    ".msh",
-    ".npy",
-    ".py",
-    ".tsv",
-    ".txt",
-    ".vhdr",
-    ".vmrk",
-    ".yml"
-  ],
-  "source_hash": "27ffee7025f7dc953e786b3de13eed840b798cec152c17b3d64839af65b2b7a6"
+  ]
 }
