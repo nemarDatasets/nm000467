@@ -2,40 +2,10 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "How to assess the accuracy of volume conduction models? A validation study with stereotactic EEG data",
-  "description": "Stereotactic EEG (sEEG) recordings from three epilepsy patients undergoing electrical cortical stimulation mapping. The volume-conducted stimulation artefacts recorded on non-stimulated contacts provide an empirical basis for validating finite element method (FEM) head volume conduction models. Simulated and measured potentials were compared, with a mismatch of at most 40 microvolts (about 10% relative error) in 80% of stimulation-recording pairs.",
-  "methods_description": "sEEG was recorded in three epilepsy patients (1000-2000 Hz, BrainVision format) during bipolar cortical stimulation on selected electrode pairs, one pair per block of about 42 s. ECG and a DC trigger channel were recorded alongside. Electrode coordinates were manually coregistered with each patient's T1w MRI and CT.",
+  "description": "Stereotactic EEG (sEEG) recordings from three epilepsy patients undergoing electrical cortical stimulation mapping. Volume-conducted stimulation artefacts on non-stimulated contacts were used to empirically validate finite element method head models at different levels of refinement. The dataset includes BrainVision iEEG recordings, stimulation event timing with the stimulated electrode pairs, and electrode coordinates.",
+  "methods_description": "sEEG was recorded in three epilepsy patients during bipolar cortical stimulation on selected electrode pairs, one pair per block of about 42 s (task csep). Sampling rates were 1000 or 2000 Hz, with ECG and trigger channels recorded alongside. Electrode positions were manually coregistered with each patient's T1w MRI and CT.",
   "license": "CC0-1.0",
   "dataset_type": "raw",
-  "resource_type_general": "Dataset",
-  "resource_type_specific": "iEEG Dataset",
-  "modalities": [
-    "ieeg"
-  ],
-  "sizes": [
-    "6.3 GB (90 files)"
-  ],
-  "formats": [
-    ".14_413/data/CHANGES",
-    ".14_413/data/README",
-    ".14_413/scripts_matlab/functions/npy-matlab-master/LICENSE",
-    ".cnd",
-    ".eeg",
-    ".gitignore",
-    ".ipynb",
-    ".json",
-    ".m",
-    ".mat",
-    ".md",
-    ".msh",
-    ".npy",
-    ".py",
-    ".tsv",
-    ".txt",
-    ".vhdr",
-    ".vmrk",
-    ".yml"
-  ],
-  "source_hash": "27ffee7025f7dc953e786b3de13eed840b798cec152c17b3d64839af65b2b7a6",
   "authors": {
     "Maria Carla Piastra": {
       "orcid": "0000-0001-8339-0355"
@@ -53,9 +23,6 @@
       "term": "stereotactic EEG"
     },
     {
-      "term": "intracranial EEG"
-    },
-    {
       "term": "cortical stimulation"
     },
     {
@@ -71,6 +38,11 @@
       "term": "Epilepsy",
       "subject_scheme": "MeSH",
       "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
+    },
+    {
+      "term": "Electroencephalography",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004569"
     }
   ],
   "related_identifiers": [
@@ -104,5 +76,24 @@
       "funder_name": "EU project ChildBrain (Marie Curie innovative training network)",
       "award_number": "641652"
     }
-  ]
+  ],
+  "resource_type_general": "Dataset",
+  "resource_type_specific": "iEEG Dataset",
+  "modalities": [
+    "ieeg"
+  ],
+  "sizes": [
+    "3.03 GB (12 files)"
+  ],
+  "formats": [
+    ".eeg",
+    ".json",
+    ".md",
+    ".py",
+    ".tsv",
+    ".vhdr",
+    ".vmrk",
+    ".yml"
+  ],
+  "source_hash": "2461343a028d6f2b4766750e52eb70bb1013ddf985e48a8177f1d772ab46d147"
 }
