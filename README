@@ -1,5 +1,7 @@
 # How to assess the accuracy of volume conduction models? A validation study with stereotactic EEG data
 
+The original source files (sourcedata/) are not part of this NEMAR copy: they were removed on 2026-12-25. Statements below about sourcedata/ describe earlier versions.
+
 ## What this dataset is
 
 BIDS (raw) iEEG dataset: How to assess the accuracy of volume conduction models? A validation study with stereotactic EEG data. This deposit contains 3 participant(s); 6 iEEG recording(s); task(s): csep. Source record: https://data.ru.nl/collections/di/dcmn/DSC_4020000.14_413.
