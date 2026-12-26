@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "How to assess the accuracy of volume conduction models? A validation study with stereotactic EEG data",
-  "description": "Raw BIDS iEEG dataset of three continuous stereotactic EEG recordings from three patients with epilepsy during bipolar cortical stimulation. The stimulation artifacts were used to evaluate how accurately finite element volume conduction models reproduce measured voltages. The dataset includes stimulation block events, electrode coordinates registered to native-space MRI and CT, and ECG and trigger channels.",
-  "methods_description": "Stereotactic EEG was recorded with Nihon Kohden monitoring and a white-matter reference during bipolar cortical stimulation. Sampling rates were 1000 Hz for two patients and 2000 Hz for one. Electrode positions were registered to MRI and CT in native space. Stimulation blocks are given in events tables with onset, duration and the stimulated contact pair.",
+  "description": "This dataset contains three continuous stereotactic EEG (sEEG) recordings from patients with epilepsy, acquired during bipolar cortical stimulation. The stimulation artifacts were used to evaluate how accurately finite element volume conduction models reproduce measured voltages. The data are provided as a raw BIDS iEEG conversion with stimulation block events and electrode coordinates registered to native-space MRI and CT.",
+  "methods_description": "sEEG was recorded from three epilepsy patients during bipolar cortical stimulation, at 1000 Hz for two patients and 2000 Hz for one. Each recording includes ECG and trigger channels. Stimulation blocks are annotated in the events tables with the stimulated contact pairs. Electrode positions were registered to MRI and CT in native space (mm). The data were converted from BrainVision files to BIDS.",
   "license": "CC0-1.0",
   "dataset_type": "raw",
   "authors": {
@@ -94,5 +94,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "67111223af37e859c767185eda8d87100054b91ae7128092eaa48a6af72c7cdd"
+  "source_hash": "a8f1663f01aafd85e5f546e30f7c64b324d80a7665a8cd6d51838e78d3e95538"
 }
