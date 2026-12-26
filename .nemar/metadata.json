@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "How to assess the accuracy of volume conduction models? A validation study with stereotactic EEG data",
-  "description": "Stereotactic EEG (sEEG) recordings from three epilepsy patients undergoing electrical cortical stimulation mapping. Volume-conducted stimulation artefacts on non-stimulated contacts were used to empirically validate finite element method head models at different levels of refinement. The dataset includes BrainVision iEEG recordings, stimulation event timing with the stimulated electrode pairs, and electrode coordinates.",
-  "methods_description": "sEEG was recorded in three epilepsy patients during bipolar cortical stimulation on selected electrode pairs, one pair per block of about 42 s (task csep). Sampling rates were 1000 or 2000 Hz, with ECG and trigger channels recorded alongside. Electrode positions were manually coregistered with each patient's T1w MRI and CT.",
+  "description": "Raw BIDS iEEG conversion of three continuous stereotactic EEG recordings from three patients with epilepsy undergoing bipolar cortical stimulation. The stimulation artifacts were used to evaluate how accurately finite element volume conduction models reproduce measured voltages. The dataset includes stimulation block events, electrode coordinates registered to MRI/CT, and channel metadata.",
+  "methods_description": "Stereotactic EEG was recorded from three epilepsy patients at 1000 or 2000 Hz with a Nihon Kohden system and a white-matter reference during bipolar cortical stimulation. Each recording includes SEEG, ECG and trigger channels. Stimulation blocks are annotated in the events tables with the stimulated contact pairs. Electrode positions were registered to MRI and CT in native space.",
   "license": "CC0-1.0",
   "dataset_type": "raw",
   "authors": {
@@ -23,6 +23,9 @@
       "term": "stereotactic EEG"
     },
     {
+      "term": "intracranial EEG"
+    },
+    {
       "term": "cortical stimulation"
     },
     {
@@ -38,11 +41,6 @@
       "term": "Epilepsy",
       "subject_scheme": "MeSH",
       "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
-    },
-    {
-      "term": "Electroencephalography",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D004569"
     }
   ],
   "related_identifiers": [
@@ -87,6 +85,7 @@
   ],
   "formats": [
     ".eeg",
+    ".html",
     ".json",
     ".md",
     ".py",
@@ -95,5 +94,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "2461343a028d6f2b4766750e52eb70bb1013ddf985e48a8177f1d772ab46d147"
+  "source_hash": "bde099d250b37668659fa7610330fb0ce96861cce4282ab53f4c99ce5c4f36b1"
 }
