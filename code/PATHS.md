@@ -1,7 +1,3 @@
-# Absolute paths in `code/` (close-out, 3 Nov 2026)
+# Input locations
 
-The conversion scripts were run on Voyager (SDSC) inside Kubernetes Jobs and keep the paths of that environment. They are listed here instead of being edited, so the scripts stay exactly as run. To re-run a script, replace each path with the location named in the last column.
-
-| file | line | path as written | what it is / what to use |
-|---|---|---|---|
-| `code/b3w3_common.py` | 5 | `/voyager/ceph/groups/sdp190/bpinto/ieeg-nemar-20261005` | campaign root on Voyager (`$R`/`W`); replace with your own working directory |
+Supply the extracted version 1 collection root containing MANIFEST.txt and data/ as the first converter argument. Use a separate empty output directory. The helpers default to the working directory and accept R as an override.

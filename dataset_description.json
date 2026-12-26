@@ -2,7 +2,7 @@
   "Name": "How to assess the accuracy of volume conduction models? A validation study with stereotactic EEG data",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
-  "Version": "1.0.4",
+  "Version": "1.0.5",
   "License": "CC0-1.0",
   "Authors": [
     "Maria Carla Piastra",
@@ -17,7 +17,7 @@
     "EU project ChildBrain (Marie Curie innovative training network, grant no. 641652)"
   ],
   "EthicsApprovals": [
-    "The data collection was approved by the Ethics Committee of the School of Psychology, South China Normal University (SCNU-PSY-2020-1-050)"
+    "The MRI, CT, and sEEG were all approved by the Ethics Committee of the School of Psychology, South China Normal University (SCNU-PSY-2020-1-050), and the Ethics Committee of Guangdong Sanjiu Brain Hospital. All the participants gave their written informed consent prior to the experiments in accordance with the Declaration of Helsinki."
   ],
   "HowToAcknowledge": "Cite the dataset (Piastra MC, Oostenveld R, Homölle S, Han B, Chen Q, Oostendorp T (2024). How to assess the accuracy of volume conduction models? A validation study with stereotactic EEG data. Radboud University, doi:10.34973/j0jh-9j28) and the article (Frontiers in Human Neuroscience 18:1279183, 2024, doi:10.3389/fnhum.2024.1279183). The Donders Repository asks: 'Data were provided (in part) by the Radboud University, Nijmegen, The Netherlands'.",
   "ReferencesAndLinks": [
@@ -25,7 +25,6 @@
     "https://doi.org/10.3389/fnhum.2024.1279183",
     "https://data.ru.nl/collections/di/dcmn/DSC_4020000.14_413"
   ],
-  "DatasetDOI": "doi:10.34973/j0jh-9j28",
   "Keywords": [
     "stereotactic EEG",
     "sEEG",
@@ -39,13 +38,13 @@
     {
       "DOI": "10.34973/j0jh-9j28",
       "URL": "https://data.ru.nl/collections/di/dcmn/DSC_4020000.14_413",
-      "Version": "1 (DSC_4020000.14_413_v1, dateModified 2024-02-01)"
+      "Version": "1"
     }
   ],
   "GeneratedBy": [
     {
       "Name": "o5c_D_convert_intl3.py",
-      "Description": "Repackaging of the release's own BIDS tree (FieldTrip data2bids): BrainVision .eeg byte-identical (sha256 = release MANIFEST), header DataFile/MarkerFile names corrected, channel counts corrected, T1w/CT withheld. Code in code/."
+      "Description": "Repackaged the authors’ continuous BrainVision export, corrected header links and channel counts, and retained stimulation blocks and electrode coordinates. Imaging volumes excluded."
     },
     {
       "Name": "FieldTrip data2bids",

@@ -1,18 +1,5 @@
-# Conversion code
+# Conversion and checks
 
-## Shipped helpers and provenance (close-out, 3 Nov 2026)
+The converter o5c_D_convert_intl3.py and its b3w10_common.py and b3w3_common.py helpers repackage the recording subset. See PATHS.md for inputs. The converter does not regenerate the final documentation or QC report. The historical conversion_report.json describes the initial conversion before removal of the source copy. Its source file count does not describe the current tree.
 
-Conversion scripts: `code/o5c_D_convert_intl3.py`.
-
-Files added in this commit, copied byte-identically from the campaign harness (no code was edited; origin paths: `W` = `/voyager/ceph/groups/sdp190/bpinto/ieeg-nemar-20261005` on Voyager, `P` = `projects/ieeg-nemar-handoff` in the campaign workspace):
-
-| file | origin | sha256 | why |
-|---|---|---|---|
-| `code/b3w10_common.py` | `P/harness/b3w10_common.py` | `115e4bb03978f1fa7a97b825afc652a170021593e55cb3d78224b0ef396fd672` | imported by `code/o5c_D_convert_intl3.py` |
-| `code/b3w3_common.py` | `P/harness/b3w3_common.py` | `0a9fdd096b1bb57695b05a87f91678058fdc04f922a555bf503b054a118ace0d` | imported by `code/b3w10_common.py` |
-
-The helper copies are the harness versions as of 3 Nov 2026. A helper may have been edited after this dataset was converted; the dataset files, not a re-run, are the reference.
-
-Third-party Python packages imported (not shipped): `h5py`, `mne`, `numpy`, `pandas`, `scipy`. Every other import resolves to the Python standard library or to a file in this `code/` folder.
-
-The scripts contain absolute paths of the conversion environment; `PATHS.md` lists each one and what to use instead. The scripts themselves are unchanged.
+The electrode correction script aligns contact names with recorded channels. The units receipt describes an earlier comparison with the authors’ analysis. Its companion script accepts an external release directory and a single measurement file per invocation. No participant correspondence table is included.

@@ -1,10 +1,4 @@
 {
-  "onset": {
-    "Description": "Start of a stimulation block (s from recording start), as released"
-  },
-  "duration": {
-    "Description": "Block duration (s), as released"
-  },
   "trial_type": {
     "Description": "Event category",
     "Levels": {

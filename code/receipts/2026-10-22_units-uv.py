@@ -10,8 +10,6 @@ import pandas as pd
 import scipy.io
 import scipy.signal
 
-RELEASE = Path("sourcedata/radboud_DSC_4020000.14_413")
-RELEASE_SUFFIX = {"s1": "s0", "s2": "s3", "s3": "s4"}  # authors' subj0/3/4
 
 
 def sha256(path: Path) -> str:
@@ -58,35 +56,39 @@ def stimulation_peaks(raw: mne.io.BaseRaw, events: pd.DataFrame) -> np.ndarray:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path, help="nm000467 dataset root")
-    root = parser.parse_args().root
-    lines = (root / RELEASE / "MANIFEST.txt").read_text().splitlines()
+    parser.add_argument("release", type=Path, help="External release directory containing MANIFEST.txt")
+    parser.add_argument("subject", help="BIDS label without prefix")
+    parser.add_argument("measurement", type=Path, help="Source measurement MAT file")
+    args = parser.parse_args()
+    root, release = args.root, args.release
+    sub, mat_path = args.subject, args.measurement
+    suffix = mat_path.stem.removeprefix("measured_")
+    lines = (release / "MANIFEST.txt").read_text().splitlines()
     manifest = {path: digest for digest, path in (line.split(maxsplit=1) for line in lines if line.strip())}
     print("| file | SEEG rows | ECG rows | TRIG rows | header entries with a unit field | MNE unit "
           "| .eeg and measured_*.mat sha256 = release MANIFEST | blocks | peaks compared "
           "| Pearson r | slope ours / authors' |")
     print("|---|---|---|---|---|---|---|---|---|---|---|")
-    for sub, suffix in RELEASE_SUFFIX.items():
-        stem = root / f"sub-{sub}/ieeg/sub-{sub}_task-csep"
-        types = collections.Counter(pd.read_csv(f"{stem}_channels.tsv", sep="\t")["type"])
-        entries = channel_entries(Path(f"{stem}_ieeg.vhdr"))
-        n_unit = sum(len(e) >= 4 and e[3].strip() != "" for e in entries)
-        raw = mne.io.read_raw_brainvision(f"{stem}_ieeg.vhdr", preload=True, verbose="error")
-        mne_units = ", ".join(sorted(set(raw._orig_units.values())))
-        events = pd.read_csv(f"{stem}_events.tsv", sep="\t")
-        ours = stimulation_peaks(raw, events)
-        mat_path = root / RELEASE / f"output_matlab/measured_{suffix}.mat"
-        in_manifest = (
-            sha256(Path(f"{stem}_ieeg.eeg")) == manifest[f"data/sub-{sub}/ieeg/sub-{sub}_task-csep_ieeg.eeg"]
-            and sha256(mat_path) == manifest[f"output_matlab/measured_{suffix}.mat"]
-        )
-        mat = scipy.io.loadmat(mat_path, squeeze_me=True, struct_as_record=False)
-        authors = np.abs(mat[f"measured_{suffix}"].peaks_mon.astype(float))
-        assert ours.shape == authors.shape, (sub, ours.shape, authors.shape)
-        ok = np.isfinite(ours) & np.isfinite(authors)
-        o, a = ours[ok], authors[ok]
-        print(f"| sub-{sub}_task-csep | {types['SEEG']} | {types['ECG']} | {types['TRIG']} | {n_unit} of {len(entries)} "
-              f"| {mne_units} | {'yes' if in_manifest else 'NO'} | {len(events)} | {ok.sum()} of {ours.size} "
-              f"| {np.corrcoef(o, a)[0, 1]:.4f} | {(o @ a) / (a @ a):.4f} |")
+    stem = root / f"sub-{sub}/ieeg/sub-{sub}_task-csep"
+    types = collections.Counter(pd.read_csv(f"{stem}_channels.tsv", sep="\t")["type"])
+    entries = channel_entries(Path(f"{stem}_ieeg.vhdr"))
+    n_unit = sum(len(e) >= 4 and e[3].strip() != "" for e in entries)
+    raw = mne.io.read_raw_brainvision(f"{stem}_ieeg.vhdr", preload=True, verbose="error")
+    mne_units = ", ".join(sorted(set(raw._orig_units.values())))
+    events = pd.read_csv(f"{stem}_events.tsv", sep="\t")
+    ours = stimulation_peaks(raw, events)
+    in_manifest = (
+        sha256(Path(f"{stem}_ieeg.eeg")) == manifest[f"data/sub-{sub}/ieeg/sub-{sub}_task-csep_ieeg.eeg"]
+        and sha256(mat_path) == manifest[f"output_matlab/measured_{suffix}.mat"]
+    )
+    mat = scipy.io.loadmat(mat_path, squeeze_me=True, struct_as_record=False)
+    authors = np.abs(mat[f"measured_{suffix}"].peaks_mon.astype(float))
+    assert ours.shape == authors.shape, (sub, ours.shape, authors.shape)
+    ok = np.isfinite(ours) & np.isfinite(authors)
+    o, a = ours[ok], authors[ok]
+    print(f"| sub-{sub}_task-csep | {types['SEEG']} | {types['ECG']} | {types['TRIG']} | {n_unit} of {len(entries)} "
+          f"| {mne_units} | {'yes' if in_manifest else 'NO'} | {len(events)} | {ok.sum()} of {ours.size} "
+          f"| {np.corrcoef(o, a)[0, 1]:.4f} | {(o @ a) / (a @ a):.4f} |")
     print(f"\nPython {sys.version.split()[0]}, MNE {mne.__version__}, "
           f"numpy {np.__version__}, scipy {scipy.__version__}, pandas {pd.__version__}")
 

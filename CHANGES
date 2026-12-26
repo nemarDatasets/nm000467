@@ -1,4 +1,8 @@
-1.0.4 2026-12-04
+1.0.5	2026-12-26
+  - Corrected recording scope, acquisition metadata and source version. Documented historical files and their privacy and licensing review.
+  - Removed obsolete label links and local paths from current documentation and code. Added CC0 text, participant definitions and NeuralReport QC.
+
+1.0.4	2026-12-04
   - 2026-12-25 NEMAR admin edit: removed sourcedata/ (original source files); no recording, channel or event file changed.
   - removed 2 auxiliary document/image/debris file(s).
   - generated factual overview section from dataset metadata.
@@ -6,7 +10,7 @@
   - repaired false no-licence boilerplate for open SPDX licence.
   - Version in dataset_description.json set to 1.0.4 (was 1.0.3).
 
-1.0.3 2026-12-02
+1.0.3	2026-12-02
   - Enrichment: Name 'Stereotactic EEG during cortical stimulation mapping, 3 epilepsy patients' -> author title.
   - Enrichment: SourceDatasets DOI bare.
   - Enrichment: README citation section.
@@ -14,14 +18,14 @@
   - Enrichment: README at-a-glance.
   - Version in dataset_description.json set to 1.0.3 (was 1.0.2).
 
-1.0.2 2026-11-25
+1.0.2	2026-11-25
   - Replaced citation-slug dataset_description.json Name with concise human-readable title 'Stereotactic EEG during cortical stimulation mapping, 3 epilepsy patients'; kept DatasetDOI, SourceDatasets, and ReferencesAndLinks unchanged.
   - Synchronized .nemar/metadata.json title and bumped dataset Version/CHANGES for BIDS validation.
 
-1.0.1 2026-10-21
+1.0.1	2026-10-21
   - channels.tsv: units µV for SEEG and ECG (were n/a). Source: no unit in the BrainVision headers (format default µV); the authors' seeg_processing.m reads the values unscaled and compare_m_s.m reports errors in µV. Data unchanged.
   - dataset_description.json: Version 1.0.1.
 
-1.0.0 2026-10-12
+1.0.0	2026-10-12
   - BIDS repackaging of Radboud doi:10.34973/j0jh-9j28 (release v1, BIDS folder CHANGES 2.0.0 2023-08-16) for NEMAR.
   - (Oct 2026, external review by J. Gadonneix) electrodes.tsv: names carry the `-ref` suffix of the channel names (release file unchanged in sourcedata/), so positions attach to channels; README updated; converter code/o5c_D_convert_intl3.py aligned.

@@ -11,5 +11,8 @@
   },
   "group": {
     "Description": "Three epilepsy patients undergoing sEEG monitoring with electrical stimulation mapping (release abstract)"
+  },
+  "participant_id": {
+    "Description": "Pseudonymous participant label shared with the BIDS subject directory."
   }
 }

@@ -1,8 +1,8 @@
 """o5c lane D: src-intl-3 (Radboud DSC_4020000.14_413, Piastra et al. 2024) -> BIDS-iEEG for NEMAR.
 The release already holds a BIDS tree (files/data). We copy the BrainVision .eeg byte-identical (sha256 checked against the
 release MANIFEST.txt), rewrite only the DataFile/MarkerFile lines of the .vhdr/.vmrk (they point at pre-rename names
-subjN_ieeg.*), fix the channel counts in *_ieeg.json, add events.json / participants.json / README, and withhold the T1w and CT
-volumes (not defaced; not distributed). The rest of the release (scripts, meshes, model outputs) goes to sourcedata/.
+subjN_ieeg.*), fix the channel counts in *_ieeg.json, add events.json and participants.json, and withhold the T1w and CT
+volumes (not defaced; not distributed). Analysis assets stay at the source.
 Usage: python o5c_D_convert_intl3.py <files root> <bids out>"""
 import csv, glob, hashlib, json, os, re, shutil, sys
 import numpy as np
@@ -46,12 +46,12 @@ for sd in sorted(glob.glob(os.path.join(DATA, "sub-*"))):
     open(os.path.join(od, f"{stem}_ieeg.vhdr"), "w", encoding="utf-8").write(vh2)
     open(os.path.join(od, f"{stem}_ieeg.vmrk"), "w", encoding="utf-8").write(vm2)
     rep["vhdr_lines_changed"] = sum(1 for a, b in zip(vh.splitlines(), vh2.splitlines()) if a != b)
-    # channels.tsv: units 'unknown' -> n/a (BIDS vocabulary); everything else as released
+    # channels.tsv: units from the BrainVision export and units receipt; everything else as released
     rows = list(csv.DictReader(open(os.path.join(sd, "ieeg", f"{sub}_channels.tsv")), delimiter="\t"))
     cols = list(rows[0].keys())
     for r in rows:
         if r["units"].strip().lower() in ("unknown", ""):
-            r["units"] = "n/a"
+            r["units"] = "µV" if r["type"] in ("SEEG", "ECG") else "n/a"
         if r["status"] in ("", "n/a"):
             r["status"] = "good"
     wtsv(os.path.join(od, f"{stem}_channels.tsv"), cols, [[r[c] for c in cols] for r in rows])
@@ -71,9 +71,9 @@ for sd in sorted(glob.glob(os.path.join(DATA, "sub-*"))):
     sc["ElectricalStimulation"] = True
     sc["ElectricalStimulationParameters"] = ("Cortical stimulation on bipolar electrode pairs (stimulated pair = labelstart/labelstop in events.tsv, one pair "
                                              "per ~42 s block); current, pulse shape and frequency are not stated in the release (see the article).")
-    sc["Manufacturer"] = sc.get("Manufacturer", "n/a")
+    sc["Manufacturer"] = "Nihon Kohden"
     sc["HardwareFilters"] = sc.get("HardwareFilters", "n/a")
-    sc["InstitutionName"] = "South China Normal University (data collection per EthicsApprovals in the release)"
+    sc["iEEGReference"] = "Reference electrode in white matter (Piastra et al., 2024, Methods)."
     wjson(os.path.join(od, f"{stem}_ieeg.json"), sc)
     rep["n_samples"] = int(n); rep["sfreq"] = sc["SamplingFrequency"]; rep["duration_s"] = n / sc["SamplingFrequency"]
     # electrodes + coordsystem as released (space Other, mm, manually coregistered with the subject's T1/CT, which are not distributed)
@@ -102,8 +102,6 @@ for sd in sorted(glob.glob(os.path.join(DATA, "sub-*"))):
         REPORT["withheld"].append(os.path.relpath(a, SRC))
 
 wjson(os.path.join(OUT, "task-csep_events.json"), {
-    "onset": {"Description": "Start of a stimulation block (s from recording start), as released"},
-    "duration": {"Description": "Block duration (s), as released"},
     "trial_type": {"Description": "Event category", "Levels": {"stimulation_block": "Block of cortical stimulation on one bipolar electrode pair"}},
     "labelstart": {"Description": "First contact of the stimulated bipolar pair (electrode name)"},
     "labelstop": {"Description": "Second contact of the stimulated bipolar pair (electrode name)"},
@@ -113,37 +111,12 @@ pt = list(csv.DictReader(open(os.path.join(DATA, "participants.tsv")), delimiter
 wtsv(os.path.join(OUT, "participants.tsv"), ["participant_id", "species", "age", "sex", "group"],
      [[r["participant_id"], r.get("species", "homo sapiens"), "n/a", "n/a", "epilepsy"] for r in pt])
 wjson(os.path.join(OUT, "participants.json"), {
+    "participant_id": {"Description": "Pseudonymous participant label"},
     "species": {"Description": "Species (release participants.tsv)"},
     "age": {"Description": "Not given in the release", "Units": "year"},
     "sex": {"Description": "Not given in the release"},
     "group": {"Description": "Three epilepsy patients undergoing sEEG monitoring with electrical stimulation mapping (release abstract)"},
 })
-# sourcedata: the release without data/ (converted above) and without anat (withheld); original ieeg text files kept
-SD = os.path.join(OUT, "sourcedata", "radboud_DSC_4020000.14_413")
-n = 0
-for dp, dn, fn in os.walk(SRC):
-    rel = os.path.relpath(dp, SRC)
-    if rel == "data" or rel.startswith("data" + os.sep):
-        if "/anat" in "/" + rel or rel.endswith("anat"):
-            continue
-        for f in fn:
-            if f.endswith((".eeg", ".nii")):
-                continue  # .eeg identical to the BIDS copy; .nii withheld
-            dst = os.path.join(SD, rel, f); os.makedirs(os.path.dirname(dst), exist_ok=True)
-            shutil.copyfile(os.path.join(dp, f), dst); n += 1
-        continue
-    for f in fn:
-        dst = os.path.join(SD, rel, f); os.makedirs(os.path.dirname(dst), exist_ok=True)
-        shutil.copyfile(os.path.join(dp, f), dst); n += 1
-REPORT["sourcedata_files"] = n
-# manifest check of everything copied to sourcedata
-bad = 0
-for rel, h in man.items():
-    p = os.path.join(SD, rel)
-    if os.path.exists(p) and sha256_file(p) != h:
-        bad += 1
-REPORT["sourcedata_sha_mismatch"] = bad
-assert bad == 0
 os.makedirs(os.path.join(OUT, "code"), exist_ok=True)
 wjson(os.path.join(OUT, "code", "conversion_report.json"), REPORT)
 shutil.copyfile(os.path.abspath(__file__), os.path.join(OUT, "code", os.path.basename(__file__)))
