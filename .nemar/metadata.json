@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "How to assess the accuracy of volume conduction models? A validation study with stereotactic EEG data",
-  "description": "Raw BIDS iEEG conversion of three continuous stereotactic EEG recordings from three patients with epilepsy undergoing bipolar cortical stimulation. The stimulation artifacts were used to evaluate how accurately finite element volume conduction models reproduce measured voltages. The dataset includes stimulation block events, electrode coordinates registered to MRI/CT, and channel metadata.",
-  "methods_description": "Stereotactic EEG was recorded from three epilepsy patients at 1000 or 2000 Hz with a Nihon Kohden system and a white-matter reference during bipolar cortical stimulation. Each recording includes SEEG, ECG and trigger channels. Stimulation blocks are annotated in the events tables with the stimulated contact pairs. Electrode positions were registered to MRI and CT in native space.",
+  "description": "Raw BIDS iEEG dataset of three continuous stereotactic EEG recordings from three patients with epilepsy during bipolar cortical stimulation. The stimulation artifacts were used to evaluate how accurately finite element volume conduction models reproduce measured voltages. The dataset includes stimulation block events, electrode coordinates registered to native-space MRI and CT, and ECG and trigger channels.",
+  "methods_description": "Stereotactic EEG was recorded with Nihon Kohden monitoring and a white-matter reference during bipolar cortical stimulation. Sampling rates were 1000 Hz for two patients and 2000 Hz for one. Electrode positions were registered to MRI and CT in native space. Stimulation blocks are given in events tables with onset, duration and the stimulated contact pair.",
   "license": "CC0-1.0",
   "dataset_type": "raw",
   "authors": {
@@ -71,7 +71,7 @@
       "award_number": "P40-12"
     },
     {
-      "funder_name": "EU project ChildBrain (Marie Curie innovative training network)",
+      "funder_name": "European Union Marie Curie innovative training network ChildBrain",
       "award_number": "641652"
     }
   ],
@@ -94,5 +94,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "bde099d250b37668659fa7610330fb0ce96861cce4282ab53f4c99ce5c4f36b1"
+  "source_hash": "67111223af37e859c767185eda8d87100054b91ae7128092eaa48a6af72c7cdd"
 }
