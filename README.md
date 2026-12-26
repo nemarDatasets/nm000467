@@ -47,3 +47,8 @@ The original documents and figures match the version 1 manifest hashes. Radboudâ
 The studyâ€™s Methods state the following.
 
 > The MRI, CT, and sEEG were all approved by the Ethics Committee of the School of Psychology, South China Normal University (SCNU-PSY-2020-1-050), and the Ethics Committee of Guangdong Sanjiu Brain Hospital. All the participants gave their written informed consent prior to the experiments in accordance with the Declaration of Helsinki.
+
+## License and history notes
+
+- **License:** Distributed under `CC0-1.0` (matching the Donders collection license, overriding any embedded legacy BIDS metadata license field from the original source).
+- **Anatomical files:** Earlier git-history anatomical files are excluded from current `HEAD`.
