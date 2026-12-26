@@ -55,7 +55,7 @@ def stimulation_peaks(raw: mne.io.BaseRaw, events: pd.DataFrame) -> np.ndarray:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("root", type=Path, help="nm000467 dataset root")
+    parser.add_argument("root", type=Path, help="BIDS dataset root")
     parser.add_argument("release", type=Path, help="External release directory containing MANIFEST.txt")
     parser.add_argument("subject", help="BIDS label without prefix")
     parser.add_argument("measurement", type=Path, help="Source measurement MAT file")

@@ -1,4 +1,4 @@
-"""o5c lane D: src-intl-3 (Radboud DSC_4020000.14_413, Piastra et al. 2024) -> BIDS-iEEG for NEMAR.
+"""Radboud collection (Radboud DSC_4020000.14_413, Piastra et al. 2024) -> BIDS-iEEG for NEMAR.
 The release already holds a BIDS tree (files/data). We copy the BrainVision .eeg byte-identical (sha256 checked against the
 release MANIFEST.txt), rewrite only the DataFile/MarkerFile lines of the .vhdr/.vmrk (they point at pre-rename names
 subjN_ieeg.*), fix the channel counts in *_ieeg.json, add events.json and participants.json, and withhold the T1w and CT
@@ -7,7 +7,7 @@ Usage: python o5c_D_convert_intl3.py <files root> <bids out>"""
 import csv, glob, hashlib, json, os, re, shutil, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from b3w10_common import wtsv, wjson, sha256_file
+from brainvision_helpers import wtsv, wjson, sha256_file
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 DATA = os.path.join(SRC, "data")
@@ -79,7 +79,7 @@ for sd in sorted(glob.glob(os.path.join(DATA, "sub-*"))):
     # electrodes + coordsystem as released (space Other, mm, manually coregistered with the subject's T1/CT, which are not distributed)
     el = list(csv.DictReader(open(os.path.join(sd, "ieeg", f"{sub}_electrodes.tsv")), delimiter="\t"))
     ecols = list(el[0].keys())
-    # jfb1030 (Oct 2026, external review by J. Gadonneix): electrode names take the channel name (release: `C1` vs channel `C1-ref`)
+    # (Oct 2026, external review by J. Gadonneix): electrode names take the channel name (release: `C1` vs channel `C1-ref`)
     seeg_names = {r["name"] for r in rows if r["type"] == "SEEG"}
     for r in el:
         if r["name"] not in seeg_names and r["name"] + "-ref" in seeg_names:

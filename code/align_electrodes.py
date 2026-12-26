@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""nm000467 text fix, external review by J. Gadonneix (Oct 2026). Deterministic, idempotent; run from the dataset root.
+"""Electrode name correction, external review by J. Gadonneix (Oct 2026). Deterministic, idempotent; run from the dataset root.
 electrodes.tsv names lacked the `-ref` suffix of the channel names (release BrainVision/channels.tsv: `C1-ref`; release
 electrodes.tsv: `C1`), so readers could not attach positions to channels. Each electrode row whose name + "-ref" is a SEEG
 channel name of that subject takes that channel name (coordinates unchanged). Rows without such a channel keep their name.

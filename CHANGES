@@ -1,3 +1,6 @@
+1.0.6	2026-12-26
+  - Renamed conversion helpers, updated imports and removed workstation references from code.
+
 1.0.5	2026-12-26
   - Corrected recording scope, acquisition metadata and source version. Documented historical files and their privacy and licensing review.
   - Removed obsolete label links and local paths from current documentation and code. Added CC0 text, participant definitions and NeuralReport QC.
