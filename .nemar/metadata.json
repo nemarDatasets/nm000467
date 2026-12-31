@@ -1,9 +1,9 @@
 {
   "version": "2.0",
-  "pipeline_stage": "validated",
+  "pipeline_stage": "enriched",
   "title": "How to assess the accuracy of volume conduction models? A validation study with stereotactic EEG data",
-  "description": "This dataset contains three continuous stereotactic EEG (sEEG) recordings from patients with epilepsy, acquired during bipolar cortical stimulation. The stimulation artifacts were used to evaluate how accurately finite element volume conduction models reproduce measured voltages. The data are provided as a raw BIDS iEEG conversion with stimulation block events and electrode coordinates registered to native-space MRI and CT.",
-  "methods_description": "sEEG was recorded from three epilepsy patients during bipolar cortical stimulation, at 1000 Hz for two patients and 2000 Hz for one. Each recording includes ECG and trigger channels. Stimulation blocks are annotated in the events tables with the stimulated contact pairs. Electrode positions were registered to MRI and CT in native space (mm). The data were converted from BrainVision files to BIDS.",
+  "description": "Stereotactic EEG (sEEG) recordings from three patients with epilepsy during bipolar cortical stimulation, collected to validate finite element volume conduction models. Stimulation artifacts were used to test how closely modeled voltages reproduce measured voltages. The dataset provides continuous BrainVision iEEG recordings, stimulation block events, and electrode coordinates registered to native-space MRI and CT.",
+  "methods_description": "sEEG was recorded with Nihon Kohden monitoring, a white-matter reference, and a 0.1-300 Hz acquisition band at 1000-2000 Hz sampling. Bipolar cortical stimulation was delivered between contact pairs, and the stimulation blocks are given in the events tables. Electrode positions were registered to MRI and CT in native space (mm).",
   "license": "CC0-1.0",
   "dataset_type": "raw",
   "authors": {
@@ -81,7 +81,7 @@
     "ieeg"
   ],
   "sizes": [
-    "3.03 GB (12 files)"
+    "3.02 GB (7 files)"
   ],
   "formats": [
     ".eeg",
@@ -94,5 +94,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "a8f1663f01aafd85e5f546e30f7c64b324d80a7665a8cd6d51838e78d3e95538"
+  "source_hash": "8b520784d6c5a4f406549f0278911aa4728864f0c8cd94797f9e9b913103c9c7"
 }
