@@ -50,5 +50,6 @@
       "Name": "FieldTrip data2bids",
       "Description": "Original BIDS export by the authors (release data/)"
     }
-  ]
+  ],
+  "DatasetDOI": "10.82901/nemar.nm000467"
 }
