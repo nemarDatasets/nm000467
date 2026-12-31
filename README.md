@@ -1,3 +1,5 @@
+[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000467-blue)](https://doi.org/10.82901/nemar.nm000467)
+
 # How to assess the accuracy of volume conduction models? A validation study with stereotactic EEG data
 
 This raw BIDS iEEG conversion contains all three continuous stereotactic EEG recordings from three patients with epilepsy during bipolar cortical stimulation. The authors used the stimulation artifacts to test how closely finite element models reproduced measured voltages.
